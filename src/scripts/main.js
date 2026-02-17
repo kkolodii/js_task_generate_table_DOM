@@ -358,3 +358,35 @@ const people = [
 console.log(people); // you can remove it
 
 // write your code here
+
+const tableContent = `
+      <tr>
+        <th>Name</th>
+        <th>Gender</th>
+        <th>Born</th>
+        <th>Died</th>
+        <th>Age</th>
+        <th>Century</th>
+      </tr>`;
+
+const newRows = people.map((person) => {
+  const { name: personName, sex: gender, born, died } = person;
+
+  const age = died - born;
+  const century = Math.ceil(died / 100);
+
+  const newRow = `
+      <tr>
+        <td>${personName}</td>
+        <td>${gender === 'm' ? 'Male' : 'Female'}</td>
+        <td>${born}</td>
+        <td>${died}</td>
+        <td>${age}</td>
+        <td>${century}</td>
+      </tr>
+    `;
+
+  return newRow;
+});
+
+document.querySelector('table').innerHTML = [tableContent, ...newRows].join('');
